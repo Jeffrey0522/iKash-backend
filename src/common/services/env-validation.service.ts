@@ -10,11 +10,12 @@ export const CRITICAL_ENV_VARS = [
   'TRUSTLESS_WORK_API_URL',
   'TRUSTLESS_WORK_API_KEY',
   'TRUSTLESS_WORK_USDC_ISSUER',
-  'DIDIT_API_KEY',
-  'DIDIT_WEBHOOK_SECRET',
-  'DIDIT_API_URL',
-  'DIDIT_WORKFLOW_ID',
-  'KYC_CALLBACK_URL',
+  // TODO(KYC): Re-enable Didit/KYC env validation when KYC is re-coupled.
+  // 'DIDIT_API_KEY',
+  // 'DIDIT_WEBHOOK_SECRET',
+  // 'DIDIT_API_URL',
+  // 'DIDIT_WORKFLOW_ID',
+  // 'KYC_CALLBACK_URL',
 ] as const;
 
 @Injectable()
