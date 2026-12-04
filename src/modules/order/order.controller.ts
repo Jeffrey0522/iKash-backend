@@ -15,8 +15,7 @@ import { UpdateOrderDto } from './dto/update-order.dto';
 import { OrderService } from './order.service';
 import type { OrderFilter } from './order.service';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
-// TODO(KYC): Re-enable KycVerifiedGuard when Didit/KYC validation is re-coupled.
-// import { KycVerifiedGuard } from '../../common/kyc-verified.guard';
+import { KycVerifiedGuard } from '../../common/kyc-verified.guard';
 import { ResourceOwnerGuard } from '../../common/guards/resource-owner.guard';
 import { ResourceOwner } from '../../common/decorators/resource-owner.decorator';
 import { ResourceType } from '../../common/interfaces/resource-owner.interface';
@@ -28,9 +27,7 @@ export class OrderController {
   constructor(private readonly service: OrderService) {}
 
   @Post()
-  // TODO(KYC): Re-enable KycVerifiedGuard when Didit/KYC validation is re-coupled.
-  // @UseGuards(JwtAuthGuard, KycVerifiedGuard)
-  @UseGuards(JwtAuthGuard)
+  @UseGuards(JwtAuthGuard, KycVerifiedGuard)
   create(@Body() dto: CreateOrderDto, @CurrentUser() user: { userId: string }) {
     if (dto.buyerId !== user.userId && dto.sellerId !== user.userId) {
       throw new AppException(
@@ -71,18 +68,14 @@ export class OrderController {
   }
 
   @Patch(':id')
-  // TODO(KYC): Re-enable KycVerifiedGuard when Didit/KYC validation is re-coupled.
-  // @UseGuards(JwtAuthGuard, KycVerifiedGuard, ResourceOwnerGuard)
-  @UseGuards(JwtAuthGuard, ResourceOwnerGuard)
+  @UseGuards(JwtAuthGuard, KycVerifiedGuard, ResourceOwnerGuard)
   @ResourceOwner(ResourceType.ORDER)
   update(@Param('id') id: string, @Body() dto: UpdateOrderDto) {
     return this.service.update(id, dto);
   }
 
   @Delete(':id')
-  // TODO(KYC): Re-enable KycVerifiedGuard when Didit/KYC validation is re-coupled.
-  // @UseGuards(JwtAuthGuard, KycVerifiedGuard, ResourceOwnerGuard)
-  @UseGuards(JwtAuthGuard, ResourceOwnerGuard)
+  @UseGuards(JwtAuthGuard, KycVerifiedGuard, ResourceOwnerGuard)
   @ResourceOwner(ResourceType.ORDER)
   remove(@Param('id') id: string) {
     return this.service.remove(id);

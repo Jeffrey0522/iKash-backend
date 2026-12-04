@@ -17,17 +17,14 @@ import { CreateOfferDto } from './dto/create-offer.dto';
 import { UpdateOfferDto } from './dto/update-offer.dto';
 import { OfferService, type OfferFilter } from './offer.service';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
-// TODO(KYC): Re-enable KycVerifiedGuard when Didit/KYC validation is re-coupled.
-// import { KycVerifiedGuard } from '../../common/kyc-verified.guard';
+import { KycVerifiedGuard } from '../../common/kyc-verified.guard';
 
 @Controller('offers')
 export class OfferController {
   constructor(private readonly service: OfferService) {}
 
   @Post()
-  // TODO(KYC): Re-enable KycVerifiedGuard when Didit/KYC validation is re-coupled.
-  // @UseGuards(JwtAuthGuard, KycVerifiedGuard)
-  @UseGuards(JwtAuthGuard)
+  @UseGuards(JwtAuthGuard, KycVerifiedGuard)
   create(
     @Body() dto: CreateOfferDto,
     @Req() req: Request & { user: { userId: string } },
@@ -52,17 +49,13 @@ export class OfferController {
   }
 
   @Patch(':id')
-  // TODO(KYC): Re-enable KycVerifiedGuard when Didit/KYC validation is re-coupled.
-  // @UseGuards(JwtAuthGuard, KycVerifiedGuard)
-  @UseGuards(JwtAuthGuard)
+  @UseGuards(JwtAuthGuard, KycVerifiedGuard)
   update(@Param('id') id: string, @Body() dto: UpdateOfferDto) {
     return this.service.update(id, dto);
   }
 
   @Delete(':id')
-  // TODO(KYC): Re-enable KycVerifiedGuard when Didit/KYC validation is re-coupled.
-  // @UseGuards(JwtAuthGuard, KycVerifiedGuard)
-  @UseGuards(JwtAuthGuard)
+  @UseGuards(JwtAuthGuard, KycVerifiedGuard)
   remove(@Param('id') id: string) {
     return this.service.remove(id);
   }
