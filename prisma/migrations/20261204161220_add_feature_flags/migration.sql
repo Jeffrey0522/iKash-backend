@@ -1,4 +1,4 @@
-﻿-- Feature flags (runtime-configurable). Used to safely decouple features (e.g. KYC) without code deletion.
+-- Feature flags (runtime-configurable). Used to safely decouple features (e.g. KYC) without code deletion.
 CREATE TABLE IF NOT EXISTS "feature_flags" (
   "key" TEXT NOT NULL,
   "enabled" BOOLEAN NOT NULL,

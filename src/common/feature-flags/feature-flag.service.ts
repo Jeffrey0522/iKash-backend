@@ -1,8 +1,15 @@
-﻿import { Injectable, Logger } from '@nestjs/common';
+import { Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { PrismaService } from '../../../prisma/prisma.service';
 
 export const KYC_ENFORCEMENT_FLAG = 'kyc_enforcement';
+
+export interface PublicFeatureFlags {
+  kycEnforcement: boolean;
+  flags: {
+    [KYC_ENFORCEMENT_FLAG]: boolean;
+  };
+}
 
 @Injectable()
 export class FeatureFlagService {
@@ -45,6 +52,16 @@ export class FeatureFlagService {
       KYC_ENFORCEMENT_FLAG,
       this.getDefaultKycEnforcement(),
     );
+  }
+
+  async getPublicFlags(): Promise<PublicFeatureFlags> {
+    const kycEnforcement = await this.isKycEnforcementEnabled();
+    return {
+      kycEnforcement,
+      flags: {
+        [KYC_ENFORCEMENT_FLAG]: kycEnforcement,
+      },
+    };
   }
 
   getDefaultKycEnforcement(): boolean {

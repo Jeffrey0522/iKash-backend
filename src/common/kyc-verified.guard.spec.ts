@@ -1,4 +1,4 @@
-﻿import { ExecutionContext } from '@nestjs/common';
+import { ExecutionContext } from '@nestjs/common';
 import { KycVerifiedGuard } from './kyc-verified.guard';
 import { AppException, ErrorCode } from './errors';
 import { PrismaService } from '../../prisma/prisma.service';
@@ -51,9 +51,13 @@ describe('KycVerifiedGuard', () => {
     } as unknown as FeatureFlagService;
     const guard = new KycVerifiedGuard(prisma, featureFlags);
 
-    await expect(guard.canActivate(makeContext('GABC'))).rejects.toMatchObject({
-      constructor: AppException,
-      response: expect.objectContaining({ error: ErrorCode.KYC_REQUIRED }),
+    await expect(guard.canActivate(makeContext('GABC'))).rejects.toThrow(
+      AppException,
+    );
+    await guard.canActivate(makeContext('GABC')).catch((err: AppException) => {
+      expect(err.getResponse()).toEqual(
+        expect.objectContaining({ error: ErrorCode.KYC_REQUIRED }),
+      );
     });
   });
 });
